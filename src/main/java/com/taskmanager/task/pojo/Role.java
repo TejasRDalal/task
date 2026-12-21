@@ -11,7 +11,10 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "role")
+@Table(name = "role",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_role_role_name",
+                columnNames = "role_name"))
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

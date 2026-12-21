@@ -1,14 +1,19 @@
 package com.taskmanager.task.controller;
 
+import com.taskmanager.task.pojo.MessageResponse;
 import com.taskmanager.task.pojo.Role;
 import com.taskmanager.task.service.RoleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
@@ -18,13 +23,16 @@ public class RoleController {
     @Autowired
     private RoleService roleService;
 
-    @PostMapping("/add")
-    public ResponseEntity<Map<String, String>> addRole(@RequestBody Role role) {
-        roleService.addRole(role);
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Role added successfully");
-        return ResponseEntity.ok(response);
+    @Autowired
+    @Qualifier("virtualThreadExecutor")
+    private Executor executor;
 
+    @PostMapping("/add")
+    public CompletableFuture<ResponseEntity<MessageResponse>> addRole(@RequestBody Role role) {
+        return CompletableFuture.runAsync(
+                () -> roleService.addRole(role), executor)
+                .thenApply(ignored -> ResponseEntity.status(HttpStatus.CREATED)
+                        .body( new MessageResponse("Role created successfully")));
     }
 
     @PutMapping("/update")

@@ -1,5 +1,6 @@
 package com.taskmanager.task.service.impl;
 
+import com.taskmanager.task.exception.RoleAlreadyExistsException;
 import com.taskmanager.task.pojo.Role;
 import com.taskmanager.task.repositories.RoleRepository;
 import com.taskmanager.task.service.RoleService;
@@ -18,7 +19,10 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public void addRole(Role role) {
-        roleRepository.save(role);
+        if (roleRepository.existsByRoleName(role.getRoleName())){
+            throw new RoleAlreadyExistsException("A role with that name already exists");
+        }
+    roleRepository.save(role);
     }
 
     @Override

@@ -7,6 +7,9 @@ CREATE TABLE role (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+ALTER TABLE role
+    ADD CONSTRAINT uk_role_role_name UNIQUE (role_name);
+
 -- Create User table
 CREATE TABLE users (
   user_id LONG PRIMARY KEY AUTO_INCREMENT,

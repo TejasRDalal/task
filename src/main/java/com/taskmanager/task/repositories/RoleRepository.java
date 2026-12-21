@@ -18,4 +18,6 @@ public interface RoleRepository extends JpaRepository<Role, Integer> {
     @Query("UPDATE Role t SET t.flag = false WHERE t.id = :id")
     void updateRole(@Param("id") Integer id);
 
+    boolean existsByRoleName(String roleName);
+
 }

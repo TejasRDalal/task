@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Task management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Role",
+      "item": [
+        {
+          "name": "Add Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/roles/add",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleName\":\"Developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/roles/getAll"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8080/roles/delete/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/roles/get/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/roles/update",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleId\":1,\n  \"roleName\":\"Developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Add User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/users/add",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\":\"Tejas\",\n  \"middleName\":\"Raghunandan\",\n  \"lastName\":\"Dalal\",\n  \"username\":\"Tejas\",\n  \"password\":\"Dalal\",\n  \"email\":\"tejas@gmail.com\",\n  \"role\": {\n    \"id\": 1\n  }\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/users/getAll"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8080/users/delete/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/users/get/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/users/update",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\":1,\n  \"firstName\":\"Sukhad\",\n  \"middleName\":\"K\",\n  \"lastName\":\"Kulkarni\",\n  \"role\": {\n    \"id\": 1\n  }\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "Add Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/task/add",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Design Landing Page\",\n  \"description\": \"Create a responsive landing page for the new product launch.\",\n  \"startDate\": \"2025-10-15\",\n  \"endDate\": \"2025-10-20\",\n  \"assignee\": {\n    \"userId\": 2\n  },\n  \"reportTo\": {\n    \"userId\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Task",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/task/getAll"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8080/task/delete/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/task/get/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/task/update",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\":1,\n  \"name\": \"Design Landing Page\",\n  \"description\": \"Create a responsive landing page for the new product launch.\",\n  \"startDate\": \"2025-10-15\",\n  \"endDate\": \"2025-10-20\",\n  \"assignee\": {\n    \"userId\": 2\n  },\n  \"reportTo\": {\n    \"userId\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/users/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\":\"Tejas\",\n  \"password\":\"Dalal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

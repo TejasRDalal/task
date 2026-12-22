@@ -64,6 +64,12 @@ public class SecurityConfig {
                         req->req.requestMatchers("/h2-console/**","/users/**","/roles/**", "/refresh_token/**")
                                 .permitAll()
 //                                .requestMatchers("/admin_only/**").hasAuthority("ADMIN")
+                                .requestMatchers(
+                                        "/v3/api-docs",
+                                        "/v3/api-docs/**",
+                                        "/swagger-ui.html",
+                                        "/swagger-ui/**"
+                                ).permitAll()
                                 .anyRequest()
                                 .authenticated()
                 ).userDetailsService(userDetailsServiceImp)

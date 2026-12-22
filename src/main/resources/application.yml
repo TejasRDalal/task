@@ -1,4 +1,14 @@
 spring:
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: password
+
   jpa:
     show-sql: true
     properties:

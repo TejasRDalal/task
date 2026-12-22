@@ -1,5 +1,6 @@
 package com.taskmanager.task.controller;
 
+import com.taskmanager.task.exception.RoleException;
 import com.taskmanager.task.pojo.MessageResponse;
 import com.taskmanager.task.pojo.Role;
 import com.taskmanager.task.service.RoleService;
@@ -9,9 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
@@ -63,5 +62,19 @@ public class RoleController {
         return roleService.getRoleById(roleId).isPresent() ? roleService.getRoleById(roleId).get() : null;
     }
 
+    @GetMapping("/get/by-name/{roleName}")
+    public CompletableFuture<ResponseEntity<List<Role>>> findRole(@PathVariable String roleName) {
+
+        String roleNameLower = roleName.toLowerCase();
+        return CompletableFuture.supplyAsync(
+                () -> Optional.of(roleService.getAllRoles()
+                            .stream()
+                            .filter(role -> role.getRoleName().toLowerCase(Locale.ROOT)
+                                    .contains(roleNameLower))
+                            .toList())
+                            .filter(roles -> !roles.isEmpty())
+                            .map(ResponseEntity::ok)
+                            .orElseThrow(() -> new RoleException("Role not found with name: " + roleName)), executor);
+    }
 
 }

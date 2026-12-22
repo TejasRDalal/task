@@ -35,26 +35,22 @@ public class RoleController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Map<String, String>> updateRole(@RequestBody Role role) {
-        System.out.println("Update Request: "+role.toString());
-        roleService.addRole(role);
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Role updated successfully");
-        return ResponseEntity.ok(response);
-
+    public CompletableFuture<ResponseEntity<MessageResponse>> updateRole(@RequestBody Role role) {
+        return CompletableFuture.runAsync(() ->
+                roleService.addRole(role), executor)
+                .thenApply(ignored -> ResponseEntity.ok(new MessageResponse("Role updated successfully")));
     }
 
     @GetMapping("/getAll")
-    public List<Role> getRoles() {
-        return roleService.getAllRoles();
+    public CompletableFuture<ResponseEntity<List<Role>>> getRoles() {
+        return CompletableFuture.supplyAsync(() ->
+                new ResponseEntity<List<Role>>(roleService.getAllRoles(), HttpStatus.OK), executor);
     }
 
     @DeleteMapping("/delete/{roleId}")
-    public ResponseEntity<Map<String, String>> deleteRole(@PathVariable Integer roleId) {
-        roleService.deleteRole(roleId);
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Role deleted successfully");
-        return ResponseEntity.ok(response);
+    public CompletableFuture<ResponseEntity<MessageResponse>> deleteRole(@PathVariable Integer roleId) {
+        return CompletableFuture.runAsync(() -> roleService.deleteRole(roleId), executor)
+                .thenApply(ignored -> ResponseEntity.ok(new MessageResponse("Role deleted successfully")));
     }
 
     @GetMapping("/get/{roleId}")

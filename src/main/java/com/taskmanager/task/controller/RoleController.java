@@ -3,7 +3,10 @@ package com.taskmanager.task.controller;
 import com.taskmanager.task.exception.RoleException;
 import com.taskmanager.task.pojo.MessageResponse;
 import com.taskmanager.task.entity.Role;
+import com.taskmanager.task.pojo.RoleRequest;
+import com.taskmanager.task.pojo.RoleResponse;
 import com.taskmanager.task.service.RoleService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
@@ -27,7 +30,11 @@ public class RoleController {
     private Executor executor;
 
     @PostMapping("/add")
-    public CompletableFuture<ResponseEntity<MessageResponse>> addRole(@RequestBody Role role) {
+    public CompletableFuture<ResponseEntity<MessageResponse>> addRole(@Valid @RequestBody RoleRequest roleRequest) {
+
+        Role role = new Role();
+        role.setRoleName(roleRequest.roleName());
+
         return CompletableFuture.runAsync(
                 () -> roleService.addRole(role), executor)
                 .thenApply(ignored -> ResponseEntity.status(HttpStatus.CREATED)
@@ -35,7 +42,12 @@ public class RoleController {
     }
 
     @PutMapping("/update")
-    public CompletableFuture<ResponseEntity<MessageResponse>> updateRole(@RequestBody Role role) {
+    public CompletableFuture<ResponseEntity<MessageResponse>> updateRole(@Valid @RequestBody RoleRequest roleRequest) {
+
+        Role role = new Role();
+        role.setRoleName(roleRequest.roleName());
+        role.setRoleId(roleRequest.id());
+
         return CompletableFuture.runAsync(() ->
                 roleService.addRole(role), executor)
                 .thenApply(ignored -> ResponseEntity.ok(new MessageResponse("Role updated successfully")));

@@ -12,6 +12,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import javax.management.relation.RoleNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,7 +63,12 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @Transactional
     @CacheEvict(cacheNames = "roles", allEntries = true)
-    public void updateRole(Role role) {
-        roleRepository.save(role);
+    public void updateRole(Role request) {
+        int roleId = request.getRoleId();
+
+        Role existingRole = roleRepository.findById(roleId)
+                .orElseThrow(() -> new RoleException("ID " + roleId));
+
+        existingRole.setRoleName(request.getRoleName());
     }
 }

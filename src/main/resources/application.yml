@@ -1,4 +1,6 @@
 spring:
+  kafka:
+    bootstrap-server: "localhost:9092"
   cache:
     type: redis
     redis:

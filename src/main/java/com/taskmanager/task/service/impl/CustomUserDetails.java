@@ -1,8 +1,7 @@
 package com.taskmanager.task.service.impl;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.taskmanager.task.pojo.Users;
-import lombok.Data;
+import com.taskmanager.task.entity.Users;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

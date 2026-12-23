@@ -1,6 +1,6 @@
 package com.taskmanager.task.service;
 
-import com.taskmanager.task.pojo.Role;
+import com.taskmanager.task.entity.Role;
 
 import java.util.List;
 import java.util.Optional;

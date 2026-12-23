@@ -1,7 +1,6 @@
 package com.taskmanager.task.service.impl;
 
 import com.taskmanager.task.pojo.AuthCredentials;
-import com.taskmanager.task.pojo.Users;
 import com.taskmanager.task.repositories.AuthCredentialsRepository;
 import com.taskmanager.task.service.IAuthCredentials;
 import jakarta.transaction.Transactional;

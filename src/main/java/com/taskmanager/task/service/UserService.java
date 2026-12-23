@@ -1,6 +1,6 @@
 package com.taskmanager.task.service;
 
-import com.taskmanager.task.pojo.Users;
+import com.taskmanager.task.entity.Users;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;

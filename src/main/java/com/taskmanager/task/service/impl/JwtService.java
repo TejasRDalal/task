@@ -1,6 +1,6 @@
 package com.taskmanager.task.service.impl;
 
-import com.taskmanager.task.pojo.Users;
+import com.taskmanager.task.entity.Users;
 import com.taskmanager.task.repositories.TokenRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

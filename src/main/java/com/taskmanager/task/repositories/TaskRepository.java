@@ -1,6 +1,6 @@
 package com.taskmanager.task.repositories;
 
-import com.taskmanager.task.pojo.Task;
+import com.taskmanager.task.entity.Task;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

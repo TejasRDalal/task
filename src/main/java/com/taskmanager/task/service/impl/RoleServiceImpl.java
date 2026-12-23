@@ -1,7 +1,9 @@
 package com.taskmanager.task.service.impl;
 
+import com.taskmanager.task.entity.RoleAudit;
 import com.taskmanager.task.exception.RoleException;
-import com.taskmanager.task.pojo.Role;
+import com.taskmanager.task.entity.Role;
+import com.taskmanager.task.repositories.RoleAuditRepository;
 import com.taskmanager.task.repositories.RoleRepository;
 import com.taskmanager.task.service.RoleService;
 import jakarta.transaction.Transactional;
@@ -19,13 +21,22 @@ public class RoleServiceImpl implements RoleService {
     @Autowired
     private RoleRepository roleRepository;
 
+    @Autowired
+    private RoleAuditRepository roleAuditRepository;
+
     @CacheEvict(cacheNames = "roles", allEntries = true)
     @Override
     public void addRole(Role role) {
         if (roleRepository.existsByRoleName(role.getRoleName())){
             throw new RoleException("A role with that name already exists");
         }
-    roleRepository.save(role);
+        Role savedRole = roleRepository.save(role);
+
+        roleAuditRepository.save(new RoleAudit(
+                savedRole.getRoleId(),
+                savedRole.getRoleName(),
+                "ROLE_CREATED"
+        ));
     }
 
     @Override

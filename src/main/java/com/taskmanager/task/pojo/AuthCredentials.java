@@ -1,5 +1,6 @@
 package com.taskmanager.task.pojo;
 
+import com.taskmanager.task.entity.Users;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;

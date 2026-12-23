@@ -1,6 +1,6 @@
 package com.taskmanager.task.controller;
 
-import com.taskmanager.task.pojo.Task;
+import com.taskmanager.task.entity.Task;
 import com.taskmanager.task.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

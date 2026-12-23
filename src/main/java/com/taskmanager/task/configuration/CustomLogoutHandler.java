@@ -1,6 +1,6 @@
 package com.taskmanager.task.configuration;
 
-import com.taskmanager.task.pojo.Token;
+import com.taskmanager.task.entity.Token;
 import com.taskmanager.task.repositories.TokenRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

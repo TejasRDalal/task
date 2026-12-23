@@ -1,7 +1,7 @@
 package com.taskmanager.task.controller;
 
 import com.taskmanager.task.pojo.AuthCredentials;
-import com.taskmanager.task.pojo.Users;
+import com.taskmanager.task.entity.Users;
 import com.taskmanager.task.service.UserService;
 import com.taskmanager.task.service.impl.AuthenticationService;
 import org.springframework.beans.factory.annotation.Autowired;

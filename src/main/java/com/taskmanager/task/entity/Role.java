@@ -1,40 +1,32 @@
-package com.taskmanager.task.pojo;
-
+package com.taskmanager.task.entity;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+
 @Entity
-@Table(name = "task")
+@Table(name = "role",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_role_role_name",
+                columnNames = "role_name"))
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Task {
+public class Role {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int taskId;
+    @JsonProperty("id")
+    private int roleId;
 
     @Column(nullable = false)
-    private String name;
-
-    @Column(length = 500)
-    private String description;
-
-    private LocalDate startDate;
-    private LocalDate endDate;
-
-    @ManyToOne
-    @JoinColumn(name = "assignee_id")
-    private Users assignee;
-
-    @ManyToOne
-    @JoinColumn(name = "report_to_id")
-    private Users reportTo;
+    private String roleName;
 
     @Column(nullable = false)
     private boolean flag = true; // default value
@@ -50,14 +42,9 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
-                "taskId=" + taskId +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", startDate=" + startDate +
-                ", endDate=" + endDate +
-                ", assignee=" + assignee +
-                ", reportTo=" + reportTo +
+        return "Role{" +
+                "roleId=" + roleId +
+                ", roleName='" + roleName + '\'' +
                 ", flag=" + flag +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +

@@ -1,38 +1,40 @@
-package com.taskmanager.task.pojo;
+package com.taskmanager.task.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-
 @Entity
-@Table(name = "users")
+@Table(name = "task")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Users {
+public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userId;
+    private int taskId;
 
     @Column(nullable = false)
-    private String firstName;
+    private String name;
 
-    private String middleName;
+    @Column(length = 500)
+    private String description;
 
-    @Column(nullable = false)
-    private String lastName;
-
-    @Column(nullable = false)
-    private String email;
+    private LocalDate startDate;
+    private LocalDate endDate;
 
     @ManyToOne
-    @JoinColumn(name = "role_id")
-    private Role role;
+    @JoinColumn(name = "assignee_id")
+    private Users assignee;
+
+    @ManyToOne
+    @JoinColumn(name = "report_to_id")
+    private Users reportTo;
 
     @Column(nullable = false)
     private boolean flag = true; // default value
@@ -45,22 +47,17 @@ public class Users {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // Not persisted to users table; only transient carrier for registration/login flows
-    @Transient
-    private String username;
-
-    @Transient
-    private String password;
-
 
     @Override
     public String toString() {
-        return "Users{" +
-                "userId=" + userId +
-                ", firstName='" + firstName + '\'' +
-                ", middleName='" + middleName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", role=" + role +
+        return "Task{" +
+                "taskId=" + taskId +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", assignee=" + assignee +
+                ", reportTo=" + reportTo +
                 ", flag=" + flag +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +

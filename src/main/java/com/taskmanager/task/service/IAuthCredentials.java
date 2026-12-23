@@ -1,7 +1,6 @@
 package com.taskmanager.task.service;
 
 import com.taskmanager.task.pojo.AuthCredentials;
-import com.taskmanager.task.pojo.Users;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 

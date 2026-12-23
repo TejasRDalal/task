@@ -2,7 +2,7 @@ package com.taskmanager.task.controller;
 
 import com.taskmanager.task.exception.RoleException;
 import com.taskmanager.task.pojo.MessageResponse;
-import com.taskmanager.task.pojo.Role;
+import com.taskmanager.task.entity.Role;
 import com.taskmanager.task.service.RoleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;

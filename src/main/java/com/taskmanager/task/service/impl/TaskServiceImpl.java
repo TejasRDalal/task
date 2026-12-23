@@ -1,6 +1,6 @@
 package com.taskmanager.task.service.impl;
 
-import com.taskmanager.task.pojo.Task;
+import com.taskmanager.task.entity.Task;
 import com.taskmanager.task.repositories.TaskRepository;
 import com.taskmanager.task.service.TaskService;
 import jakarta.transaction.Transactional;

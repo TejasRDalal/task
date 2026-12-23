@@ -1,7 +1,6 @@
 package com.taskmanager.task.service;
 
-import com.taskmanager.task.pojo.Task;
-import com.taskmanager.task.pojo.Users;
+import com.taskmanager.task.entity.Task;
 
 import java.util.List;
 import java.util.Optional;

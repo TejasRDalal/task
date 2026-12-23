@@ -1,4 +1,4 @@
-package com.taskmanager.task.pojo;
+package com.taskmanager.task.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;

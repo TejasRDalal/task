@@ -27,7 +27,7 @@ public class RoleController {
 
     @Autowired
     @Qualifier("virtualThreadExecutor")
-    private Executor executor;
+    private Executor virtualThreadExecutor;
 
     @PostMapping("/add")
     public CompletableFuture<ResponseEntity<MessageResponse>> addRole(@Valid @RequestBody RoleRequest roleRequest) {
@@ -36,7 +36,7 @@ public class RoleController {
         role.setRoleName(roleRequest.roleName());
 
         return CompletableFuture.runAsync(
-                () -> roleService.addRole(role), executor)
+                () -> roleService.addRole(role), virtualThreadExecutor)
                 .thenApply(ignored -> ResponseEntity.status(HttpStatus.CREATED)
                         .body( new MessageResponse("Role created successfully")));
     }
@@ -49,19 +49,19 @@ public class RoleController {
         role.setRoleId(roleRequest.id());
 
         return CompletableFuture.runAsync(() ->
-                roleService.addRole(role), executor)
+                roleService.addRole(role), virtualThreadExecutor)
                 .thenApply(ignored -> ResponseEntity.ok(new MessageResponse("Role updated successfully")));
     }
 
     @GetMapping("/getAll")
     public CompletableFuture<ResponseEntity<List<Role>>> getRoles() {
         return CompletableFuture.supplyAsync(() ->
-                new ResponseEntity<List<Role>>(roleService.getAllRoles(), HttpStatus.OK), executor);
+                new ResponseEntity<List<Role>>(roleService.getAllRoles(), HttpStatus.OK), virtualThreadExecutor);
     }
 
     @DeleteMapping("/delete/{roleId}")
     public CompletableFuture<ResponseEntity<MessageResponse>> deleteRole(@PathVariable Integer roleId) {
-        return CompletableFuture.runAsync(() -> roleService.deleteRole(roleId), executor)
+        return CompletableFuture.runAsync(() -> roleService.deleteRole(roleId), virtualThreadExecutor)
                 .thenApply(ignored -> ResponseEntity.ok(new MessageResponse("Role deleted successfully")));
     }
 
@@ -82,7 +82,7 @@ public class RoleController {
                             .toList())
                             .filter(roles -> !roles.isEmpty())
                             .map(ResponseEntity::ok)
-                            .orElseThrow(() -> new RoleException("Role not found with name: " + roleName)), executor);
+                            .orElseThrow(() -> new RoleException("Role not found with name: " + roleName)), virtualThreadExecutor);
     }
 
 }

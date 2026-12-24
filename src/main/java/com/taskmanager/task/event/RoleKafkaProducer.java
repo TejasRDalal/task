@@ -16,11 +16,28 @@ public class RoleKafkaProducer {
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishAfterCommit(RoleCreatedEvent event){
-        kafkaTemplate.send("role-created", Integer.toString(event.roleId()), event)
-                .whenComplete((result, error)->{
-            if (error!=null){
-                log.error("Could not publish role-created for role {}", event.roleId(), error);
+        log.info("Publishing role-created event: {}", event);
+
+        kafkaTemplate.send(
+                "role-created",
+                Integer.toString(event.roleId()),
+                event
+        ).whenComplete((result, error) -> {
+
+            if (error != null) {
+                log.error(
+                        "Failed to publish role-created event for role {}",
+                        event.roleId(),
+                        error
+                );
+            } else {
+                log.info(
+                        "Successfully published role-created event. Topic: {}, Offset: {}",
+                        result.getRecordMetadata().topic(),
+                        result.getRecordMetadata().offset()
+                );
             }
         });
     }
+
 }

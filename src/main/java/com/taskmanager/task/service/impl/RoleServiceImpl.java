@@ -32,6 +32,7 @@ public class RoleServiceImpl implements RoleService {
 
     @CacheEvict(cacheNames = "roles", allEntries = true)
     @Override
+    @Transactional
     public void addRole(Role role) {
         if (roleRepository.existsByRoleName(role.getRoleName())){
             throw new RoleException("A role with that name already exists");

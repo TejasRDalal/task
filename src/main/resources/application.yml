@@ -1,6 +1,6 @@
 spring:
   kafka:
-    bootstrap-server: "localhost:9092"
+    bootstrap-servers: "localhost:9092"
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -11,6 +11,8 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         "[spring.json.trusted.packages]": "com.taskmanager.task.event"
+        "[spring.json.value.default.type]": "com.taskmanager.task.event.RoleCreatedEvent"
+        "[spring.json.use.type.headers]": false
   cache:
     type: redis
     redis:

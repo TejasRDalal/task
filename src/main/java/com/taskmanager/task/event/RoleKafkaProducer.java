@@ -1,0 +1,26 @@
+package com.taskmanager.task.event;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionPhase;
+import org.springframework.transaction.event.TransactionalEventListener;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class RoleKafkaProducer {
+
+    private final KafkaTemplate<String, RoleCreatedEvent> kafkaTemplate;
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void publishAfterCommit(RoleCreatedEvent event){
+        kafkaTemplate.send("role-created", Integer.toString(event.roleId()), event)
+                .whenComplete((result, error)->{
+            if (error!=null){
+                log.error("Could not publish role-created for role {}", event.roleId(), error);
+            }
+        });
+    }
+}

@@ -1,6 +1,7 @@
 package com.taskmanager.task.service.impl;
 
 import com.taskmanager.task.entity.RoleAudit;
+import com.taskmanager.task.event.RoleCreatedEvent;
 import com.taskmanager.task.exception.RoleException;
 import com.taskmanager.task.entity.Role;
 import com.taskmanager.task.repositories.RoleAuditRepository;
@@ -10,6 +11,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import javax.management.relation.RoleNotFoundException;
@@ -25,6 +27,9 @@ public class RoleServiceImpl implements RoleService {
     @Autowired
     private RoleAuditRepository roleAuditRepository;
 
+    @Autowired
+    private ApplicationEventPublisher eventPublisher;
+
     @CacheEvict(cacheNames = "roles", allEntries = true)
     @Override
     public void addRole(Role role) {
@@ -37,6 +42,11 @@ public class RoleServiceImpl implements RoleService {
                 savedRole.getRoleId(),
                 savedRole.getRoleName(),
                 "ROLE_CREATED"
+        ));
+
+        eventPublisher.publishEvent(new RoleCreatedEvent(
+                savedRole.getRoleId(),
+                savedRole.getRoleName()
         ));
     }
 
